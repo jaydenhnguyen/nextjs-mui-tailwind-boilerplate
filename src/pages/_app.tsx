@@ -35,7 +35,8 @@ function App({ Component, pageProps, emotionCache = clientEmotionCache }: AppPro
     <AppCacheProvider emotionCache={emotionCache}>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" href={faviconHref} />
+        <link rel="icon" href={siteConfig.favicon ?? faviconHref} />
+        {siteConfig.appleTouchIcon && <link rel="apple-touch-icon" sizes="180x180" href={siteConfig.appleTouchIcon} />}
       </Head>
       <Seo />
 

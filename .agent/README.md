@@ -7,7 +7,7 @@ Docs for building on this boilerplate, written for AI agents and people alike.
 ```txt
 .agent/
 ├── MASTER_TEMPLATE.md   entry point: read first
-├── templates/           the rules, one topic per file (01 structure … 09 motion)
+├── templates/           the rules, one topic per file (01 structure … 10 design skills)
 ├── examples/            walkthroughs that point at real code
 └── prompts/             ready-made task prompts
 ```

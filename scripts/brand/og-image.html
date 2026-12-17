@@ -1,0 +1,110 @@
+<!doctype html>
+<!--
+  The link preview image (public/og.png, 1200x630): what LinkedIn, Slack, X and iMessage show when the site is shared.
+  `npm run brand` fills the text, colors, fonts and the optional picture from brand.config.mjs (brand.js). The layout
+  is a starting point: redesign it for the project, keeping text big enough to read at thumbnail size.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script src="brand.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      html,
+      body {
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        background: var(--brand-background, #141a21);
+        color: var(--brand-text, #ffffff);
+        font-family: var(--brand-font-sans, system-ui), system-ui, sans-serif;
+      }
+
+      .glow {
+        position: absolute;
+        inset: -30vh auto auto -14vw;
+        width: 64vw;
+        height: 64vw;
+        border-radius: 50%;
+        filter: blur(120px);
+        opacity: 0.45;
+        background: radial-gradient(circle, var(--brand-accent, #315efb), transparent 70%);
+      }
+
+      .layout {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        gap: 64px;
+        padding: 0 96px;
+      }
+
+      .text {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .mark {
+        display: grid;
+        place-items: center;
+        width: 88px;
+        height: 88px;
+        border-radius: 20px;
+        background: var(--brand-accent, #315efb);
+        color: var(--brand-on-accent, #ffffff);
+        font-weight: 800;
+        font-size: 36px;
+        letter-spacing: -0.05em;
+      }
+
+      .name {
+        margin-top: 40px;
+        font-weight: 800;
+        font-size: 76px;
+        line-height: 1.05;
+        letter-spacing: -0.035em;
+      }
+
+      .description {
+        max-width: 880px;
+        margin-top: 20px;
+        font-size: 32px;
+        line-height: 1.35;
+        color: var(--brand-muted, #919eab);
+      }
+
+      .url {
+        margin-top: 48px;
+        font-family: var(--brand-font-mono, ui-monospace), ui-monospace, monospace;
+        font-weight: 500;
+        font-size: 22px;
+        color: var(--brand-accent-soft, #95acfd);
+      }
+
+      .picture {
+        flex: none;
+        width: 360px;
+        height: 440px;
+        border-radius: 24px;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow"></div>
+    <div class="layout">
+      <div class="text">
+        <div class="mark" data-brand="initials">NB</div>
+        <h1 class="name" data-brand="name">NextJS Boilerplate</h1>
+        <p class="description" data-brand="description">A Next.js + MUI + Tailwind starter.</p>
+        <p class="url" data-brand="url">example.com</p>
+      </div>
+      <img class="picture" data-brand-image alt="" />
+    </div>
+  </body>
+</html>

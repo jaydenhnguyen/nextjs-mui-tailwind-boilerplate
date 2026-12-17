@@ -28,6 +28,8 @@ The stack: Next.js (Pages Router) · React · TypeScript (strict) · MUI · Tail
 | Forms and validation                                       | `templates/07-form-handling.template.md`     |
 | Naming, TypeScript, comments, tooling                      | `templates/08-code-style.template.md`        |
 | Animation and transitions                                  | `templates/09-motion.template.md`            |
+| Design work: which design skill, and how it fits the stack | `templates/10-design-skills.template.md`     |
+| Who the product is for, voice, what's true                 | `PRODUCT.md` (and `DESIGN.md`, if written)   |
 | Adding a CRUD resource                                     | `examples/crud-flow-example.md`              |
 | Auth recipes                                               | `examples/auth-flow-example.md`              |
 | Shared components (Seo, QueryState, useConfirm, notify...) | `src/components/README.md`                   |
@@ -60,7 +62,7 @@ npm run features list
 npm run features remove examples auth -- --dry-run
 ```
 
-Packs: `api`, `auth`, `mock-api`, `examples`, `tests`, `ci`, `git-hooks`, `docker`. Each pack's files and edits are listed at the top of `scripts/features.mjs`. When you add code that belongs to a pack (an auth env var, a file only tests use), add it to that pack's list too, so removal stays complete.
+Packs: `api`, `auth`, `mock-api`, `examples`, `tests`, `ci`, `git-hooks`, `docker`, `brand`, `design-skills`. Each pack's files and edits are listed at the top of `scripts/features.mjs`. When you add code that belongs to a pack (an auth env var, a file only tests use), add it to that pack's list too, so removal stays complete.
 
 **Finish with `npm run check`** (type-check, lint, tests, build). It must pass before you say the work is done.
 

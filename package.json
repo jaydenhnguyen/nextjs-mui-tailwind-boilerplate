@@ -16,6 +16,7 @@
     "test:watch": "vitest",
     "format": "prettier --write .",
     "analyze": "next analyze",
+    "brand": "node scripts/brand/render.mjs",
     "gen": "node scripts/gen.mjs",
     "features": "node scripts/features.mjs",
     "check": "npm run type-check && npm run lint && npm run test && npm run build",

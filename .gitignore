@@ -29,3 +29,11 @@ Thumbs.db
 # Deploy tooling
 .vercel/
 .turbo/
+
+# AI tools: the shared docs (AGENTS.md, CLAUDE.md, PRODUCT.md, .agent/, .impeccable/surfaces/) are committed;
+# per-machine settings and impeccable's scratch output are not.
+.claude/settings.local.json
+CLAUDE.local.md
+.impeccable/*.local.json
+.impeccable/build/
+.impeccable/review/

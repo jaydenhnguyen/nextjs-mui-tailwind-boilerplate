@@ -7,6 +7,7 @@ export * from './Form';
 export * from './LoadingState';
 export * from './Motion';
 export * from './QueryState';
+export * from './RichText';
 export * from './Seo';
 export * from './StatusPage';
 export * from './ThemeModeToggle';

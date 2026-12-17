@@ -1,0 +1,45 @@
+<!doctype html>
+<!--
+  The site icon (favicon, home-screen and app icons): the initials on the accent color. `npm run brand` renders it at
+  every size in brand.config.mjs, filling text, colors and fonts from that config (brand.js). Redesign freely: keep
+  the mark sized from the viewport width, so every size is the same drawing, and keep reading the two options:
+  --option-pad (margin in %, for maskable icons) and --option-scale (size of the mark relative to the icon).
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script src="brand.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      html,
+      body {
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        background: var(--brand-accent, #315efb);
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        padding: calc(var(--option-pad, 0) * 1vw);
+      }
+
+      .mark {
+        font-family: var(--brand-font-sans, system-ui), system-ui, sans-serif;
+        font-weight: 800;
+        font-size: calc((100vw - 2 * var(--option-pad, 0) * 1vw) * var(--option-scale, 0.4));
+        line-height: 1;
+        letter-spacing: -0.05em;
+        color: var(--brand-on-accent, #ffffff);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mark" data-brand="initials">NB</div>
+  </body>
+</html>

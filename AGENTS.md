@@ -27,6 +27,7 @@ npm run check                    # type-check, lint, test, build: must pass befo
 - Comments only explain why, in plain English. No JSDoc on everything.
 - Imports start with `src/`, never `@/`. No new libraries or top-level folders without asking.
 - Code you add for a removable pack goes in that pack's list in `scripts/features.mjs`.
+- Design work (new looks, landing pages, critique, polish) follows `.agent/templates/10-design-skills.template.md`, and `PRODUCT.md` says what's true about the product.
 - If a doc in `.agent/` disagrees with the code, the code wins; fix the doc.
 
 <!-- BEGIN:nextjs-agent-rules -->

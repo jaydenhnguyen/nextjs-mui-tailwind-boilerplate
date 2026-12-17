@@ -283,6 +283,41 @@ const PACKS = {
     after: () => run('git config --unset core.hooksPath', { quiet: true }),
   },
 
+  brand: {
+    description: 'npm run brand: link preview image and site icons rendered from scripts/brand',
+    requires: [],
+    detect: 'scripts/brand',
+    files: ['scripts/brand'],
+    edits: [
+      docLine('README.md', '| `npm run brand`'),
+      docText(
+        'README.md',
+        ' Edit `scripts/brand/brand.config.mjs` and run `npm run brand` for the link preview image and icons.',
+      ),
+      docLine('.agent/templates/10-design-skills.template.md', '`scripts/brand` (`npm run brand`)'),
+    ],
+    scripts: ['brand'],
+  },
+
+  'design-skills': {
+    description: 'Routing for the impeccable and taste-skill design skills (docs only)',
+    requires: [],
+    detect: '.agent/templates/10-design-skills.template.md',
+    files: ['.agent/templates/10-design-skills.template.md'],
+    edits: [
+      docLine('.agent/MASTER_TEMPLATE.md', '`templates/10-design-skills.template.md`'),
+      docLine('AGENTS.md', '`.agent/templates/10-design-skills.template.md`'),
+      docLine('CLAUDE.md', '**Design work goes through a design skill:**'),
+      docLine('CLAUDE.md', 'If the skill a design task needs'),
+      edit('.agent/README.md', '10 design skills', '09 motion', { optional: true }),
+      docLine('README.md', 'design skills routed by task'),
+      docText(
+        'README.md',
+        'For design work, install the design skills listed in `.agent/templates/10-design-skills.template.md` (impeccable for app UI and reviews, taste-skill for marketing pages); that file also says how their advice maps onto this stack. ',
+      ),
+    ],
+  },
+
   docker: {
     description: 'Dockerfile with Next.js standalone output',
     requires: [],

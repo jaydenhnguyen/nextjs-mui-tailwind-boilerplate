@@ -11,6 +11,7 @@ Import from `src/hooks`.
 | `useDebounce(value, delay = 300)`           | the value, updated after `delay` ms of quiet           | search inputs before they hit the API                          |
 | `useQueryParams<'page' \| 'search'>()`      | `{ params, setParams, isReady }`                       | filters, search, pagination kept in the URL                    |
 | `useBreakpoint()`                           | `{ isMobile, isTablet, isDesktop }`                    | behavior that changes by screen size                           |
+| `useMediaQuery(query)`                      | `boolean` (`false` on the server)                      | any other media query (`(hover: none)`, landscape phones)      |
 | `useCopyToClipboard(resetAfter = 2000)`     | `{ copy(text), isCopied }`                             | copy buttons                                                   |
 | `useStoredState(key, initial, { storage })` | `[value, setValue, remove]`                            | state saved in localStorage/sessionStorage, synced across tabs |
 | `useThemeMode()`                            | `{ mode, resolvedMode, setMode, toggleMode, isReady }` | light/dark/system                                              |
