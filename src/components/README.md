@@ -17,6 +17,7 @@ Import from `src/components` (or the component's folder).
 | Forms                                                   | see `Form/README.md`                                          | `Form/`                    |
 | Render crash screen                                     | `ErrorFallback` (already wired in `AppProviders`)             | `ErrorFallback/`           |
 | Fade something in when it mounts                        | `<FadeIn y={4} delay={0.1}>...</FadeIn>`                      | `Motion/`                  |
+| Bold highlights in copy (`**like this**`), no HTML      | `<RichText text={copy} />`                                    | `RichText/`                |
 | Report an error or an analytics event                   | `reportError(error, context)`, `track('signed_up', props)`    | `src/shared/utils`         |
 
 `AppToaster`, `ConfirmProvider`, `MotionProvider` and `ErrorFallback` are mounted once in `src/providers/AppProviders.tsx`. Don't mount them again.
@@ -32,8 +33,9 @@ Put one `<Seo />` at the top of every page component. `_app` renders a default o
 <Seo title="Dashboard" noIndex />
 ```
 
-- `title` becomes `Title | Site name`.
-- `image` is a path in `/public` or a full URL; it falls back to `siteConfig.ogImage`.
+- `title` becomes `Title | Site name`. Without one, the page gets `siteConfig.title` (the home page).
+- `image` is a path in `/public` or a full URL; it falls back to `siteConfig.ogImage`, rendered by `npm run brand` (`scripts/brand/`). The default image also gets its size and `siteConfig.ogImageAlt`.
+- `type="profile"` adds the author's first and last name (`siteConfig.author.name`) for LinkedIn and Facebook previews.
 - Private pages should pass `noIndex` and be listed in `NO_INDEX_ROUTES` (`src/shared/constants/routes.constant.ts`), which also feeds `robots.txt`.
 - Public pages that should be indexed go in `SITEMAP_ROUTES`, which feeds `sitemap.xml`.
 

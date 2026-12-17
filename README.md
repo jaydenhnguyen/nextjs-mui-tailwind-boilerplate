@@ -8,16 +8,17 @@ A starting point for web apps and sites. The infrastructure is done (data fetchi
 
 ## What's inside
 
-| Area           | You get                                                                                                                   |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Data           | axios client, React Query defaults, one `ApiError` type, automatic error/success toasts, retries                          |
-| Auth           | bearer or httpOnly-cookie sessions, token refresh, guarded layout, roles and permissions, login page                      |
-| UI             | MUI theme with light/dark mode, Tailwind colors that follow the theme, loading/empty/error states, confirm dialog, toasts |
-| Forms          | `useZodForm` + `Control*` fields: validation, server errors on fields, no layout jumps                                    |
-| Motion         | `motion` with shared timing tokens, smooth enter/exit, reduced-motion support                                             |
-| SEO            | `<Seo />`, sitemap, robots.txt, web manifest, Open Graph                                                                  |
-| Dev experience | mock backend (`dev:mock`), code generator (`gen`), removable packs (`features`), tests, git hooks, CI, Docker             |
-| AI agents      | `AGENTS.md` / `CLAUDE.md` and `.agent/`: rules, examples and prompts that match the code                                  |
+| Area           | You get                                                                                                                          |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Data           | axios client, React Query defaults, one `ApiError` type, automatic error/success toasts, retries                                 |
+| Auth           | bearer or httpOnly-cookie sessions, token refresh, guarded layout, roles and permissions, login page                             |
+| UI             | MUI theme with light/dark mode, Tailwind colors that follow the theme, loading/empty/error states, confirm dialog, toasts        |
+| Forms          | `useZodForm` + `Control*` fields: validation, server errors on fields, no layout jumps                                           |
+| Motion         | `motion` with shared timing tokens, smooth enter/exit, reduced-motion support                                                    |
+| SEO            | `<Seo />`, sitemap, robots.txt, web manifest, Open Graph, link preview image and icons rendered from code (`brand`)              |
+| Dev experience | mock backend (`dev:mock`), code generator (`gen`), removable packs (`features`), tests, git hooks, CI, Docker                    |
+| Design         | `PRODUCT.md` template; impeccable and taste-skill design skills routed by task (`.agent/templates/10-design-skills.template.md`) |
+| AI agents      | `AGENTS.md` / `CLAUDE.md` and `.agent/`: rules, examples and prompts that match the code; `PRODUCT.md` for design work           |
 
 ---
 
@@ -43,7 +44,7 @@ Copy it (GitHub "Use this template", or clone and delete `.git`), then:
 
 1. **Remove what you don't need.** `npm run features list`, then e.g. `npm run features remove examples auth` for a site without sign-in. [Packs](#packs) below.
 2. **Name it.** `package.json` name, `src/configs/site.config.ts` (name, description, URL, socials, icons), `NEXT_PUBLIC_APP_KEY` in `.env.local`.
-3. **Brand it.** Colors and radius in `src/theme/core/_config.ts`, fonts in `src/theme/fonts/index.ts`.
+3. **Brand it.** Colors and radius in `src/theme/core/_config.ts`, fonts in `src/theme/fonts/index.ts`. Edit `scripts/brand/brand.config.mjs` and run `npm run brand` for the link preview image and icons. Fill in `PRODUCT.md` (who it's for, what it must and mustn't say) before design work.
 4. **Connect the backend** (if any). `NEXT_PUBLIC_API_URL`; auth strategy in `src/configs/auth/auth.config.ts`; the error body parser in `src/shared/utils/apiError.ts`.
 5. **Build features.** `npm run gen crud Products` or `npm run gen page About`, then replace the placeholder fields and copy.
 6. **Check.** `npm run check` before every commit you care about.
@@ -67,6 +68,7 @@ Using an AI agent? Give it `.agent/prompts/create-project.prompt.md` with your b
 | `npm test`           | Tests once (`npm run test:watch` to rerun on save), see `src/test`              |
 | `npm run format`     | Prettier on everything (also sorts imports and Tailwind classes)                |
 | `npm run analyze`    | Interactive bundle analyzer                                                     |
+| `npm run brand`      | Render `public/og.png` and the icons from `scripts/brand/*.html` (needs Chrome) |
 | `npm run gen`        | Scaffold a CRUD resource, page, component or hook (`npm run gen crud Products`) |
 | `npm run features`   | List or remove optional packs (`npm run features remove examples docker`)       |
 
@@ -80,16 +82,18 @@ npm run features remove docker -- --dry-run        # preview
 npm run features remove examples auth              # remove (needs a clean git tree)
 ```
 
-| Pack        | What it is                                                      | Needs     |
-| ----------- | --------------------------------------------------------------- | --------- |
-| `api`       | axios client, React Query, `ApiError`, `QueryState`, `src/apis` |           |
-| `auth`      | sign-in, token refresh, `PrivateLayout`, roles/permissions      | api       |
-| `mock-api`  | MSW fake backend for `dev:mock` and tests                       | api       |
-| `examples`  | the Users CRUD demo                                             | api, auth |
-| `tests`     | Vitest + Testing Library, `src/test`, `*.test.tsx`              | mock-api  |
-| `ci`        | GitHub Actions and Dependabot                                   |           |
-| `git-hooks` | Husky + lint-staged, gitmoji commit messages                    |           |
-| `docker`    | `Dockerfile` with standalone output                             |           |
+| Pack            | What it is                                                         | Needs     |
+| --------------- | ------------------------------------------------------------------ | --------- |
+| `api`           | axios client, React Query, `ApiError`, `QueryState`, `src/apis`    |           |
+| `auth`          | sign-in, token refresh, `PrivateLayout`, roles/permissions         | api       |
+| `mock-api`      | MSW fake backend for `dev:mock` and tests                          | api       |
+| `examples`      | the Users CRUD demo                                                | api, auth |
+| `tests`         | Vitest + Testing Library, `src/test`, `*.test.tsx`                 | mock-api  |
+| `ci`            | GitHub Actions and Dependabot                                      |           |
+| `git-hooks`     | Husky + lint-staged, gitmoji commit messages                       |           |
+| `docker`        | `Dockerfile` with standalone output                                |           |
+| `brand`         | `npm run brand`: link preview image and icons from HTML            |           |
+| `design-skills` | which design skill (impeccable, taste-skill) for which task (docs) |           |
 
 Removing a pack deletes its files, edits the shared files that mention it, drops its scripts and npm packages, and refuses to break a pack that depends on it.
 
@@ -160,4 +164,4 @@ The short version (the full rules are in `.agent/`):
 
 ## Working with AI agents
 
-`AGENTS.md` (and `CLAUDE.md`, which points to it) is what Claude Code, Cursor, Codex and similar tools read first. It sends them to `.agent/MASTER_TEMPLATE.md`, which lists the rules, the generator, the packs and the checks to run. Keep the docs in `.agent/` true to the code: when a pattern changes, update its template in the same commit.
+`AGENTS.md` (and `CLAUDE.md`, which points to it) is what Claude Code, Cursor, Codex and similar tools read first. It sends them to `.agent/MASTER_TEMPLATE.md`, which lists the rules, the generator, the packs and the checks to run. For design work, install the design skills listed in `.agent/templates/10-design-skills.template.md` (impeccable for app UI and reviews, taste-skill for marketing pages); that file also says how their advice maps onto this stack. Keep the docs in `.agent/` true to the code: when a pattern changes, update its template in the same commit.

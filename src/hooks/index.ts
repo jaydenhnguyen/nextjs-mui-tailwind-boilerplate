@@ -4,6 +4,7 @@ export * from './useBreakpoint';
 export * from './useCopyToClipboard';
 export * from './useDebounce';
 export * from './useIsClient';
+export * from './useMediaQuery';
 export * from './useOpenState';
 export * from './useQueryParams';
 export * from './useStoredState';

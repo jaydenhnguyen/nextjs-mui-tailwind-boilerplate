@@ -172,8 +172,9 @@ function addRoute(names, { isPrivate, nav }) {
     isPrivate ? /(NO_INDEX_ROUTES[^=]*= \[)([\s\S]*?)(\];)/ : /(SITEMAP_ROUTES[^=]*= \[)([\s\S]*?)(\];)/,
     `APP_ROUTES.${names.constant}`,
   );
-  if (nav) {
-    const navFile = 'src/configs/navigation.config.ts';
+  const navFile = 'src/configs/navigation.config.ts';
+  // A project that dropped the nav menu has no config to add the page to.
+  if (nav && exists(navFile)) {
     addArrayItem(
       navFile,
       new RegExp(`(\\b${isPrivate ? 'private' : 'public'}: \\[)([\\s\\S]*?)(\\] as NavItem\\[\\])`),
