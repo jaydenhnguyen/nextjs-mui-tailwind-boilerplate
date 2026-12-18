@@ -7,6 +7,9 @@ updates:
     open-pull-requests-limit: 5
     # Minor and patch updates arrive as one PR a week instead of one per package.
     groups:
+      # MUI packages must share a major version, so they move together in one PR.
+      mui:
+        patterns: ['@mui/*']
       minor-and-patch:
         update-types: [minor, patch]
     # Upgraded on purpose, not by a bot: these majors need code or config changes.
